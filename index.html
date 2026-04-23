@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Andrea's Website</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e8eaf6 0%, #f3e5f5 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Main container shared */
+        .dreamscape-container, .home-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(245, 240, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(156, 39, 176, 0.2), 0 0 0 1px rgba(200, 180, 250, 0.5);
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* ========= HOMEPAGE SPECIFIC STYLES ========= */
+        .home-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .home-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #9c27b0, #f48fb1, #81d4fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+        }
+        .home-header p {
+            color: #7b1fa2;
+            font-weight: 600;
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
+            background: rgba(255, 240, 250, 0.7);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 2rem;
+        }
+        .hero-greeting {
+            background: rgba(206, 147, 216, 0.2);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border: 1px dashed #ce93d8;
+        }
+        .hero-greeting h2 {
+            font-size: 1.5rem;
+            color: #6a1b9a;
+        }
+        .hero-greeting p {
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+            color: #4a2c5e;
+        }
+        .welcome-logo {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .welcome-logo-img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ce93d8;
+            box-shadow: 0 8px 18px rgba(156,39,176,0.2);
+        }
+        .feature-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.8rem 0;
+        }
+        .feature-card {
+            background: rgba(255,255,245,0.9);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            transition: 0.2s ease;
+            border: 1px solid #e1bee7;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 20px rgba(156,39,176,0.15);
+            border-color: #ab47bc;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #6a1b9a;
+        }
+        .feature-card p {
+            font-size: 0.7rem;
+            color: #5e35b1;
+            margin-top: 0.3rem;
+        }
+        .enter-btn {
+            background: linear-gradient(135deg, #ce93d8, #ab47bc);
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            box-shadow: 0 6px 14px rgba(156,39,176,0.3);
+        }
+        .enter-btn:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #ba68c8, #8e24aa);
+        }
+        .home-footer {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #8e24aa;
+            margin-top: 1.5rem;
+        }
+
+        /* Flip side styles (preserved from original) */
+        .hero {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.3rem;
+        }
+        .hero h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #9c27b0, #f48fb1, #81d4fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            color: #7b1fa2;
+            font-weight: 600;
+            margin-top: 0.3rem;
+            font-size: 0.7rem;
+            background: rgba(255, 240, 250, 0.8);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+        }
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+        .flip-card {
+            background-color: transparent;
+            perspective: 1400px;
+            cursor: pointer;
+            height: 100%;
+            min-height: 170px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            border-radius: 1.2rem;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.1);
+        }
+        .flip-front {
+            background: linear-gradient(135deg, #e1bee7, #f8bbd0, #b3e5fc);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #4a148c;
+            font-weight: 700;
+            font-size: 0.9rem;
+            gap: 0.3rem;
+        }
+        .flip-back {
+            background: linear-gradient(145deg, #ffffff, #f3e5f5);
+            border: 2px solid #ce93d8;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            text-align: left;
+            justify-content: flex-start;
+            gap: 0.4rem;
+            color: #4a2c5e;
+            font-size: 0.7rem;
+            padding: 0.7rem;
+        }
+        .span-2 {
+            grid-column: span 2;
+        }
+        .round-logo-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ce93d8;
+            margin: 10px auto;
+            display: block;
+            box-shadow: 0 6px 14px rgba(156, 39, 176, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .round-logo-img:hover {
+            transform: scale(1.03);
+        }
+        .env-gallery {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 5px 0;
+        }
+        .env-gallery img {
+            width: calc(50% - 4px);
+            min-width: 70px;
+            max-height: 85px;
+            object-fit: cover;
+            border-radius: 0.8rem;
+        }
+        .ty-gallery {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 6px 0;
+        }
+        .ty-gallery img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 0.8rem;
+        }
+        .back-img {
+            width: 100%;
+            max-height: 95px;
+            object-fit: cover;
+            border-radius: 0.8rem;
+            margin: 5px 0;
+        }
+        .back-text {
+            font-size: 0.65rem;
+            line-height: 1.35;
+        }
+        .back-title {
+            font-weight: 800;
+            color: #8e24aa;
+            font-size: 0.75rem;
+            margin-bottom: 3px;
+        }
+        .action-bar {
+            margin-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .reset-flip, .back-home-btn {
+            background: #ce93d8;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .reset-flip:hover, .back-home-btn:hover {
+            background: #ab47bc;
+        }
+        .counter-info {
+            background: rgba(255,255,245,0.9);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            color: #8e24aa;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        
+        /* Logo Explanation Modal */
+        .logo-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-modal-content {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 2rem;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.8rem;
+            position: relative;
+            border: 3px solid #ce93d8;
+            box-shadow: 0 25px 40px rgba(156, 39, 176, 0.3);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .logo-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ab47bc;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f3e5f5;
+        }
+        .logo-modal-close:hover {
+            background: #e1bee7;
+            color: #6a1b9a;
+        }
+        .logo-modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #9c27b0, #f48fb1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .logo-modal-body {
+            color: #4a2c5e;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .logo-modal-body p {
+            margin-bottom: 1rem;
+        }
+        .logo-modal-body strong {
+            color: #8e24aa;
+        }
+        
+        @media (max-width: 850px) {
+            .flip-grid { grid-template-columns: repeat(2, 1fr); }
+            .span-2 { grid-column: span 2; }
+        }
+        @media (max-width: 550px) {
+            .flip-grid { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+            .logo-modal-content { padding: 1.2rem; width: 95%; }
+            .logo-modal-title { font-size: 1.4rem; }
+            .logo-modal-body { font-size: 0.8rem; }
+        }
+        .particle-dream {
+            position: fixed;
+            pointer-events: none;
+            background: #b39ddb;
+            border-radius: 50%;
+            width: 6px;
+            height: 6px;
+            animation: fadeScale 0.4s ease-out forwards;
+            z-index: 9999;
+        }
+        @keyframes fadeScale {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+        .hidden-section {
+            display: none;
+        }
+        .active-section {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGO EXPLANATION MODAL (hidden by default) -->
+<div id="logoModalOverlay" class="logo-modal-overlay">
+    <div class="logo-modal-content">
+        <span class="logo-modal-close" id="closeLogoModalBtn">&times;</span>
+        <div class="logo-modal-title">🍵 Glow Tea Story</div>
+        <div class="logo-modal-body">
+            <p>The logo I created is for my business called <strong>“Glow Tea,”</strong> which focuses on healthy milk tea drinks. The word <strong>“Glow”</strong> represents being healthy from the inside, which can help a person look fresh and glowing.</p>
+            
+            <p>My concept is to offer a better version of milk tea by using natural ingredients like real tea, fresh milk, and less sugar. The phrase <strong>“Fresh & Natural Drinks”</strong> shows that the products include options like fruit-based teas, organic tea blends, and drinks with healthier sweeteners like honey or brown sugar instead of artificial flavoring.</p>
+            
+            <p>The cup icons represent that it is a beverage business, while the <strong>“A.D”</strong> at the bottom stands for my initials, <strong>Andrea Denise</strong>, to show that I am the creator of the brand.</p>
+            
+            <p style="text-align: center; margin-top: 1rem;">✨ <em>Fresh. Natural. Glow from within.</em> ✨</p>
+        </div>
+    </div>
+</div>
+
+<!-- HOMEPAGE SECTION -->
+<div id="homepageSection" class="home-container active-section">
+    <div class="home-header">
+        <h1>🌸 ANDREA'S WEBSITE 🌸</h1>
+   
+    </div>
+
+    <div class="hero-greeting">
+        <div class="welcome-logo">
+            <img src="logo.jpeg" alt="Andrea Logo" class="welcome-logo-img" onerror="this.src='https://placehold.co/110x110/E1BEE7/FFFFFF?text=🌸'">
+        </div>
+        <h2>✨ Hi, I'm Andrea! ✨</h2>
+    
+    </div>
+
+    <div class="feature-cards">
+        <div class="feature-card" data-nav="about">
+            <span class="feature-icon">👤</span>
+            <h3>Who Am I?</h3>
+            <p>Discover my story, hobbies, favorites</p>
+        </div>
+        <div class="feature-card" data-nav="goals">
+            <span class="feature-icon">🎯</span>
+            <h3>My Goals</h3>
+            <p>Academic, career & life vision</p>
+        </div>
+        <div class="feature-card" data-nav="future">
+            <span class="feature-icon">🔮</span>
+            <h3>Future Me</h3>
+            <p>Dream life & clothing brand</p>
+        </div>
+        <div class="feature-card" data-nav="gallery">
+            <span class="feature-icon">📸</span>
+            <h3>Visual Stories</h3>
+            <p>Environment, Street & gratitude</p>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <button class="enter-btn" id="enterDreamscapeBtn">✨ ENTER FLIP WORLD ✨</button>
+        <p style="font-size:0.7rem; margin-top: 12px; color:#7b1fa2;">⬅️ Flip each card to unlock Andrea's universe</p>
+    </div>
+    <div class="home-footer">
+        🌈 "Believe in your dreams, they are the blueprint of your destiny." 🌈
+    </div>
+</div>
+
+<!-- FLIP CARDS SECTION (original interactive area) -->
+<div id="flipSection" class="dreamscape-container hidden-section">
+    <div class="hero">
+        <h1>🌸 ANDREA'S DREAMSCAPE 🌸</h1>
+        <p>✨ flip to discover ✨</p>
+    </div>
+
+    <div class="flip-grid" id="flipGrid">
+        <!-- LOGO Card (clicking the image inside shows GLOW TEA explanation) -->
+        <div class="flip-card" data-id="logo">
+            <div class="flip-card-inner">
+                <div class="flip-front"><span>🌸</span><strong>LOGO</strong></div>
+                <div class="flip-back">
+                    <img src="logo.jpeg" alt="Andrea Logo" class="round-logo-img" id="logoExplanationTrigger" onerror="this.src='https://placehold.co/110x110/E1BEE7/FFFFFF?text=🌸'">
+                    <div class="back-text" style="text-align: center; margin-top: 5px;"><em>✨ Click the logo to learn about Glow Tea ✨</em></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT ME Card (span-2) -->
+        <div class="flip-card span-2" data-id="about">
+            <div class="flip-card-inner">
+                <div class="flip-front">👤 ABOUT ME</div>
+                <div class="flip-back">
+                    <div class="back-title">🌟 Andrea Denise C. Guardiano</div>
+                    <div class="back-text">
+                        <strong>🎂 Age:</strong> 19 | <strong>📅 Born:</strong> June 30, 2006<br>
+                        <strong>♀ Gender:</strong> Female | <strong>💑 Boyfriend:</strong> Daniel Vitalicio<br>
+                        <strong>🇵🇭 Nationality:</strong> Filipino | <strong>⛪ Religion:</strong> Roman Catholic<br><br>
+                        <strong>🎨 Hobbies:</strong> Online Gaming, Cooking, Drawing, Video Editing, Cleaning, Watching Movies, Arts and Crafts<br><br>
+                        <strong>🍤 Favorite Foods:</strong> Buttered Shrimp, Beef Steak, Caldereta, Pork Chop, Fries<br><br>
+                        <strong>🎬 Favorite Movies:</strong> Insidious, The Conjuring, Talk to Me, She's Dating the Gangster
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT INFORMATION -->
+        <div class="flip-card" data-id="contact">
+            <div class="flip-card-inner">
+                <div class="flip-front">📞 CONTACT</div>
+                <div class="flip-back">
+                    <div class="back-title">📬 Let's Connect</div>
+                    <div class="back-text">
+                        📧 andreadeniseguardiano06@gmail.com<br>
+                        🔗 <a href="https://www.instagram.com/andi_eyaa?igsh=bnF0dDQyb3BxbHZp" target="_blank" style="color:#9c27b0;">instagram.com/andi_eyaa</a><br>
+                        🔗 <a href="https://www.facebook.com/andrea.guardiano.39" target="_blank" style="color:#9c27b0;">fb.com/andrea.guardiano.39</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MY GOALS -->
+        <div class="flip-card" data-id="goals">
+            <div class="flip-card-inner">
+                <div class="flip-front">🎯 MY GOALS</div>
+                <div class="flip-back">
+                    <div class="back-title">✨ Vision & Dreams</div>
+                    <div class="back-text">
+                        <strong>📚 Academic:</strong> Finish studies with dedication, gain knowledge, continue higher education.<br>
+                        <strong>💼 Career:</strong> Become an inspiring teacher, explore abroad, build own clothing brand as CEO & model.<br>
+                        <strong>💰 Financial:</strong> Achieve independence through hard work & smart decisions, build clothing business.<br>
+                        <strong>👨‍👩‍👧 Family:</strong> Give family a comfortable life, make parents proud.<br>
+                        <strong>🌟 Life:</strong> Live meaningfully, travel, become best version.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MY FUTURE ME -->
+        <div class="flip-card" data-id="future">
+            <div class="flip-card-inner">
+                <div class="flip-front">🔮 FUTURE ME</div>
+                <div class="flip-back">
+                    <div class="back-title">🌟 Dream Reality</div>
+                    <div class="back-text">
+                        I see myself as a successful business owner of my own clothing brand, financially stable, living a comfortable life with my family. I provide for their needs and make them proud.<br><br>
+                        My family is always with me in every success. I want to travel to different countries with them, explore new places, and create happy memories together.<br><br>
+                        Through hard work, I continue to grow as a successful, independent, and kind person.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENVIRONMENT Card: TWO IMAGES -->
+        <div class="flip-card" data-id="environment">
+            <div class="flip-card-inner">
+                <div class="flip-front">🌿 ENVIRONMENT</div>
+                <div class="flip-back">
+                    <div class="back-title">Two Images • Nature's Embrace</div>
+                    <div class="env-gallery">
+                        <img src="env1.jpeg" alt="Environment 1" onerror="this.src='https://placehold.co/100x80/B3E5FC/FFFFFF?text=🌱'">
+                        <img src="env2.jpeg" alt="Environment 2" onerror="this.src='https://placehold.co/100x80/C5E1A5/FFFFFF?text=🌿'">
+                    </div>
+                    <div class="back-text"><em>Protect our planet — every leaf, every breeze matters.</em></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STREET PHOTOGRAPHY -->
+        <div class="flip-card" data-id="street">
+            <div class="flip-card-inner">
+                <div class="flip-front">📸 STREET PHOTO</div>
+                <div class="flip-back">
+                    <div class="back-title">'Uwian' Story</div>
+                    <img src="street.jpeg" class="back-img" alt="Street Photography" onerror="this.src='https://placehold.co/300x100/F8BBD0/FFFFFF?text=📷'">
+                    <div class="back-text">The photo shows students from San Mateo College lining up under the heat of the sun to buy affordable food from a school vendor. It reflects the daily struggles of students who are tired and hungry after class but still wait patiently just to eat. Even in this simple moment, you can see their effort, patience, and how they manage their daily needs. The affordable food becomes important for them because it is easy to access and fits their budget. The image shows that student life is not always easy, especially during hot days, but they continue their routine and keep going.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THANK YOU Card: FIVE IMAGES -->
+        <div class="flip-card" data-id="thankyou">
+            <div class="flip-card-inner">
+                <div class="flip-front">✨ THANK YOU</div>
+                <div class="flip-back">
+                    <div class="back-title">💖 4 Blessings of Gratitude</div>
+                    <div class="ty-gallery">
+                        <img src="ty1.jpeg" onerror="this.src='https://placehold.co/50x50/F3E5F5/FFFFFF?text=❤️'">
+                        <img src="ty2.jpeg" onerror="this.src='https://placehold.co/50x50/E1BEE7/FFFFFF?text=🌸'">
+                        <img src="ty3.jpeg" onerror="this.src='https://placehold.co/50x50/CE93D8/FFFFFF?text=✨'">
+                        <img src="ty4.jpeg" onerror="this.src='https://placehold.co/50x50/B39DDB/FFFFFF?text=💕'">
+                    </div>
+                    <div class="back-text">Thank you for exploring Andrea's universe! Every flip brings us closer. Stay inspired 💕</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button class="reset-flip" id="resetAllFlips">⟳ RESET ALL CARDS</button>
+        <button class="back-home-btn" id="backToHomeBtn">🏠 BACK TO HOMEPAGE</button>
+        <div class="counter-info" id="flipCounter">✨ 0 cards flipped</div>
+    </div>
+</div>
+
+<script>
+    // ---- LOGO EXPLANATION MODAL ----
+    const modalOverlay = document.getElementById('logoModalOverlay');
+    const closeModalBtn = document.getElementById('closeLogoModalBtn');
+    const logoTrigger = document.getElementById('logoExplanationTrigger');
+    
+    function openLogoModal() {
+        modalOverlay.style.display = 'flex';
+        // optional: add a little particle effect
+        for(let i=0;i<8;i++) {
+            setTimeout(() => {
+                const x = window.innerWidth/2 + (Math.random() - 0.5) * 150;
+                const y = window.innerHeight/2 + (Math.random() - 0.5) * 100;
+                createDreamParticleGlobally(x, y);
+            }, i*20);
+        }
+    }
+    
+    function closeLogoModal() {
+        modalOverlay.style.display = 'none';
+    }
+    
+    if(logoTrigger) {
+        logoTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();  // prevent flipping the card when clicking logo
+            openLogoModal();
+        });
+    }
+    
+    if(closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeLogoModal);
+    }
+    
+    // Close modal when clicking outside the content
+    modalOverlay.addEventListener('click', (e) => {
+        if(e.target === modalOverlay) {
+            closeLogoModal();
+        }
+    });
+    
+    // ---- Homepage & Flip view switching ----
+    const homepageDiv = document.getElementById('homepageSection');
+    const flipDiv = document.getElementById('flipSection');
+
+    function showHomepage() {
+        homepageDiv.classList.add('active-section');
+        flipDiv.classList.remove('active-section');
+        homepageDiv.classList.remove('hidden-section');
+        flipDiv.classList.add('hidden-section');
+    }
+
+    function showFlipWorld() {
+        flipDiv.classList.add('active-section');
+        homepageDiv.classList.remove('active-section');
+        flipDiv.classList.remove('hidden-section');
+        homepageDiv.classList.add('hidden-section');
+    }
+
+    // Event: Enter Dreamscape button
+    document.getElementById('enterDreamscapeBtn').addEventListener('click', () => {
+        showFlipWorld();
+        for(let i=0;i<12;i++) {
+            setTimeout(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createDreamParticleGlobally(x, y);
+            }, i*30);
+        }
+    });
+
+    // Back to Home button inside flip area
+    const backHomeBtn = document.getElementById('backToHomeBtn');
+    if(backHomeBtn) {
+        backHomeBtn.addEventListener('click', () => {
+            showHomepage();
+        });
+    }
+
+    // Feature cards navigation from homepage
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const navTo = card.getAttribute('data-nav');
+            showFlipWorld();
+            setTimeout(() => {
+                let targetCardId = null;
+                if (navTo === 'about') targetCardId = 'about';
+                else if (navTo === 'goals') targetCardId = 'goals';
+                else if (navTo === 'future') targetCardId = 'future';
+                else if (navTo === 'gallery') targetCardId = 'environment';
+                
+                if (targetCardId) {
+                    const targetCard = document.querySelector(`.flip-card[data-id="${targetCardId}"]`);
+                    if (targetCard) {
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        targetCard.style.transition = '0.2s';
+                        targetCard.style.boxShadow = '0 0 0 2px #f48fb1, 0 0 0 5px #ce93d8';
+                        setTimeout(() => {
+                            targetCard.style.boxShadow = '';
+                        }, 800);
+                        showFloatyMessageHome(`✨ ${card.querySelector('h3')?.innerText || 'Section'} is ready! Flip the card ✨`);
+                    }
+                } else if (navTo === 'gallery') {
+                    const envCard = document.querySelector(`.flip-card[data-id="environment"]`);
+                    if (envCard) {
+                        envCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        envCard.style.boxShadow = '0 0 0 2px #f48fb1';
+                        setTimeout(() => envCard.style.boxShadow = '', 800);
+                        showFloatyMessageHome('📸 Discover environment, street photo & gratitude gallery!');
+                    }
+                }
+            }, 200);
+        });
+    });
+
+    // ---------- FLIP LOGIC (original with counter & effects) ----------
+    let flippedCount = 0;
+    const flipCards = document.querySelectorAll('#flipGrid .flip-card');
+    const counterSpan = document.getElementById('flipCounter');
+
+    function updateCounter() {
+        if(counterSpan) counterSpan.innerHTML = `✨ ${flippedCount} card${flippedCount !== 1 ? 's' : ''} flipped ✨`;
+    }
+
+    function createDreamParticleGlobally(x, y) {
+        const colors = ['#ce93d8', '#f48fb1', '#81d4fa'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        const particle = document.createElement('div');
+        particle.classList.add('particle-dream');
+        particle.style.background = randomColor;
+        particle.style.left = (x - 4) + 'px';
+        particle.style.top = (y - 4) + 'px';
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 400);
+    }
+
+    function animateCard(cardElem) {
+        cardElem.style.transform = 'scale(0.98)';
+        setTimeout(() => { if(cardElem) cardElem.style.transform = ''; }, 130);
+    }
+
+    function showFloatyMessageHome(msg) {
+        const toast = document.createElement('div');
+        toast.innerText = `💖 ${msg} 💖`;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#ce93d8';
+        toast.style.color = 'white';
+        toast.style.padding = '0.4rem 1.2rem';
+        toast.style.borderRadius = '2rem';
+        toast.style.fontWeight = '600';
+        toast.style.fontSize = '0.7rem';
+        toast.style.zIndex = '10002';
+        toast.style.fontFamily = 'Quicksand, sans-serif';
+        toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 1700);
+    }
+
+    function triggerEffect(tileId, x, y) {
+        if (tileId === 'street') {
+            const flash = document.createElement('div');
+            flash.style.position = 'fixed';
+            flash.style.top = 0; flash.style.left = 0;
+            flash.style.width = '100%'; flash.style.height = '100%';
+            flash.style.backgroundColor = '#f8bbd0';
+            flash.style.opacity = '0.25';
+            flash.style.pointerEvents = 'none';
+            flash.style.zIndex = '10000';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 150);
+        }
+        if (tileId === 'environment') {
+            for(let i=0;i<6;i++) {
+                setTimeout(() => {
+                    const leaf = document.createElement('div');
+                    leaf.innerHTML = '🌿';
+                    leaf.style.position = 'fixed';
+                    leaf.style.left = (x + (Math.random() - 0.5)*50) + 'px';
+                    leaf.style.top = (y + (Math.random() - 0.5)*40) + 'px';
+                    leaf.style.fontSize = '16px';
+                    leaf.style.pointerEvents = 'none';
+                    leaf.style.zIndex = '10001';
+                    leaf.style.transition = 'all 0.5s';
+                    document.body.appendChild(leaf);
+                    setTimeout(() => {
+                        leaf.style.opacity = '0';
+                        leaf.style.transform = 'translateY(-25px)';
+                        setTimeout(() => leaf.remove(), 500);
+                    }, 20);
+                }, i*30);
+            }
+        }
+        if (tileId === 'thankyou') {
+            for(let i=0;i<10;i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    const icons = ['🌸', '💖', '✨', '🌟'];
+                    star.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    star.style.position = 'fixed';
+                    star.style.left = (x + (Math.random() - 0.5)*70) + 'px';
+                    star.style.top = (y + (Math.random() - 0.5)*60) + 'px';
+                    star.style.fontSize = '16px';
+                    star.style.pointerEvents = 'none';
+                    star.style.zIndex = '10001';
+                    star.style.transition = 'all 0.4s';
+                    document.body.appendChild(star);
+                    setTimeout(() => {
+                        star.style.opacity = '0';
+                        star.style.transform = 'translateY(-30px)';
+                        setTimeout(() => star.remove(), 400);
+                    }, 20);
+                }, i*25);
+            }
+        }
+    }
+
+    function showFloatyMessage(tileId) {
+        let msg = '';
+        switch(tileId) {
+            case 'logo': msg = '🌸 Logo revealed! Click the logo for Glow Tea story!'; break;
+            case 'about': msg = '👤 Andrea\'s full story!'; break;
+            case 'contact': msg = '📞 Contact info appears!'; break;
+            case 'goals': msg = '🎯 Goals: academic, career, family!'; break;
+            case 'future': msg = '🔮 Future: clothing brand CEO!'; break;
+            case 'environment': msg = '🌿 Two nature images!'; break;
+            case 'street': msg = '📸 Uwian story!'; break;
+            case 'thankyou': msg = '✨ Five gratitude images!'; break;
+            default: msg = '✨ Unlocked!';
+        }
+        const toast = document.createElement('div');
+        toast.innerText = `💖 ${msg} 💖`;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '15px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#ce93d8';
+        toast.style.color = 'white';
+        toast.style.padding = '0.3rem 1rem';
+        toast.style.borderRadius = '2rem';
+        toast.style.fontWeight = '600';
+        toast.style.fontSize = '0.65rem';
+        toast.style.zIndex = '10002';
+        toast.style.fontFamily = 'Quicksand, sans-serif';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 1500);
+    }
+
+    // attach flip listeners (excluding logo image click from flipping)
+    flipCards.forEach(card => {
+        card.classList.remove('flipped');
+        card.addEventListener('click', (e) => {
+            // If the clicked element is the logo image or inside logo area, don't flip
+            if(e.target.id === 'logoExplanationTrigger' || e.target.closest('#logoExplanationTrigger')) {
+                return;
+            }
+            e.stopPropagation();
+            const wasFlipped = card.classList.contains('flipped');
+            const x = e.clientX, y = e.clientY;
+            createDreamParticleGlobally(x, y);
+            animateCard(card);
+            const tileId = card.getAttribute('data-id');
+            if (!wasFlipped) {
+                card.classList.add('flipped');
+                flippedCount++;
+                updateCounter();
+                showFloatyMessage(tileId);
+                triggerEffect(tileId, x, y);
+            } else {
+                card.classList.remove('flipped');
+                flippedCount--;
+                updateCounter();
+                createDreamParticleGlobally(x, y);
+            }
+        });
+    });
+
+    const resetBtn = document.getElementById('resetAllFlips');
+    if(resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            flipCards.forEach(card => {
+                if (card.classList.contains('flipped')) {
+                    card.classList.remove('flipped');
+                }
+            });
+            flippedCount = 0;
+            updateCounter();
+            for(let i=0;i<20;i++) {
+                setTimeout(() => {
+                    const randX = Math.random() * window.innerWidth;
+                    const randY = Math.random() * window.innerHeight;
+                    createDreamParticleGlobally(randX, randY);
+                }, i*20);
+            }
+            if(counterSpan) {
+                const originalMsg = counterSpan.innerHTML;
+                counterSpan.innerHTML = '🌀 All reset! Flip again 🌀';
+                setTimeout(() => { if(counterSpan) counterSpan.innerHTML = originalMsg; }, 1500);
+            }
+        });
+    }
+
+    // initial counter sync
+    updateCounter();
+    // ensure default visible is homepage
+    showHomepage();
+</script>
+</body>
+</html>
